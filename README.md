@@ -4,7 +4,7 @@
 
 SecureBank is a Python-based command-line banking application designed to demonstrate software engineering, financial transaction processing, and secure coding principles.
 
-## Current Features — Version 2
+## Current Features — Version 3
 
 - Account balance inquiries
 - Deposits and withdrawals
@@ -34,6 +34,50 @@ Navigate to the project directory:
 Run the application:
 
 `python3 main.py`
+
+## Version 3 – Authentication and Account Security
+
+- User registration and login
+- Password hashing using bcrypt
+- Password masking using getpass
+- Login attempt limits
+- Individual user account balances
+- Individual transaction histories
+- Logout functionality
+- Financial input validation
+- Insufficient funds protection
+
+## Installation and Usage
+
+Clone the repository:
+
+```bash
+git clone https://github.com/dusiagwu-26/securebank.git
+cd securebank
+```
+
+Create and activate a virtual environment (macOS/Linux):
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the application:
+
+```bash
+python main.py
+```
+
+## Current Limitations
+
+User credentials, account balances, and transaction histories are stored in memory and reset when the application closes. Persistent database storage will be introduced in Version 4.
 
 ## Development Roadmap
 
