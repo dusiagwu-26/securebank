@@ -1,10 +1,15 @@
 
 from decimal import Decimal, InvalidOperation
+from auth import register, login
 
-# SecureBank Version 2
-balance = Decimal("1000.00")
-transactions = []
-
+# SecureBank Version 3
+accounts = {}
+def initialize_account(username):
+    if username not in accounts:
+        accounts[username] = {
+            "balance": Decimal("1000.00"),
+            "transactions": []
+        }
 
 def get_amount():
     """Read and validate a positive dollar amount."""
@@ -30,40 +35,57 @@ def get_amount():
         return None
 
 
-def check_balance():
-    print(f"\nCurrent balance: ${balance:.2f}")
+def check_balance(username):
+    balance = accounts[username]["balance"]
+    print(f"Current balance: ${balance:.2f}")
+    
 
 
-def deposit():
-    global balance
-
+def deposit(username):
     amount = get_amount()
+
     if amount is None:
         return
 
-    balance += amount
-    transactions.append(f"Deposit: +${amount:.2f}")
-    print("Deposit successful!")
+    accounts[username]["balance"] += amount
+    accounts[username]["transactions"].append(
+        f"Deposit: +${amount:.2f}"
+    )
+
+    print(f"Successfully deposited ${amount:.2f}")
+    
 
 
-def withdraw():
-    global balance
-
+def withdraw(username):
     amount = get_amount()
+
     if amount is None:
         return
 
-    if amount > balance:
+    if amount > accounts[username]["balance"]:
         print("Transaction denied: Insufficient funds.")
         return
 
-    balance -= amount
-    transactions.append(f"Withdrawal: -${amount:.2f}")
-    print("Withdrawal successful!")
+    accounts[username]["balance"] -= amount
+    accounts[username]["transactions"].append(
+        f"Withdrawal: -${amount:.2f}"
+    )
+
+    print(f"Successfully withdrew ${amount:.2f}")
 
 
-def view_transactions():
-    print("\n--- Transaction History ---")
+def view_transactions(username):
+    transactions = accounts[username]["transactions"]
+
+    print("\n===== TRANSACTION HISTORY =====")
+
+    if not transactions:
+        print("No transactions yet.")
+        return
+
+    for number, transaction in enumerate(transactions, 1):
+        print(f"{number}. {transaction}")
+    
 
     if not transactions:
         print("No transactions yet.")
@@ -73,8 +95,11 @@ def view_transactions():
         print(f"{number}. {transaction}")
 
 
-def main():
-    print("Welcome to SecureBank Version 2!")
+def main(username):
+    initialize_account(username)
+
+    print("Welcome to SecureBank Version 3!")
+    print(f"Logged in as: {username}")
 
     while True:
         print("\n===== SECUREBANK MENU =====")
@@ -82,24 +107,54 @@ def main():
         print("2. Deposit Money")
         print("3. Withdraw Money")
         print("4. Transaction History")
-        print("5. Exit")
+        print("5. Logout")
 
         choice = input("Choose an option: ")
 
         if choice == "1":
-            check_balance()
+            check_balance(username)
+
         elif choice == "2":
-            deposit()
+            deposit(username)
+
         elif choice == "3":
-            withdraw()
+            withdraw(username)
+
         elif choice == "4":
-            view_transactions()
+            view_transactions(username)
+
         elif choice == "5":
+            print("Successfully logged out.")
+            return
+
+        else:
+            print("Invalid option. Please try again.")
+
+def authentication_menu():
+    while True:
+        print("\n===== SECUREBANK AUTHENTICATION =====")
+        print("1. Create Account")
+        print("2. Login")
+        print("3. Exit")
+
+        choice = input("Choose an option: ")
+
+        if choice == "1":
+            register()
+
+        elif choice == "2":
+            username = login()
+
+            if username is not None:
+                main(username)
+
+        elif choice == "3":
             print("Thank you for using SecureBank!")
             break
+
         else:
             print("Invalid option. Please try again.")
 
 
 if __name__ == "__main__":
-    main()
+    authentication_menu()
