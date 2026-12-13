@@ -1,7 +1,8 @@
 
 from decimal import Decimal, InvalidOperation
+from auth import register, login
 
-# SecureBank Version 2
+# SecureBank Version 3
 balance = Decimal("1000.00")
 transactions = []
 
@@ -74,7 +75,7 @@ def view_transactions():
 
 
 def main():
-    print("Welcome to SecureBank Version 2!")
+    print("Welcome to SecureBank Version 3!")
 
     while True:
         print("\n===== SECUREBANK MENU =====")
@@ -101,5 +102,32 @@ def main():
             print("Invalid option. Please try again.")
 
 
+def authentication_menu():
+    while True:
+        print("\n===== SECUREBANK AUTHENTICATION =====")
+        print("1. Create Account")
+        print("2. Login")
+        print("3. Exit")
+
+        choice = input("Choose an option: ")
+
+        if choice == "1":
+            register()
+
+        elif choice == "2":
+            username = login()
+
+            if username is not None:
+                main()
+                break
+
+        elif choice == "3":
+            print("Thank you for using SecureBank!")
+            break
+
+        else:
+            print("Invalid option. Please try again.")
+
+
 if __name__ == "__main__":
-    main()
+    authentication_menu()
